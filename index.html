@@ -1,0 +1,532 @@
+Naija bites
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Naija Bites — Modern Nigerian Restaurant</title>
+  <meta name="description" content="Modern Nigerian restaurant with bold flavors. Order Jollof, Suya, Shawarma, and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0f0f0f;
+      --text:#f7f7f7;
+      --muted:#c4c4c4;
+      --orange:#f77f00; /* warm */
+      --red:#d62828;
+      --green:#2a9d8f;
+      --card:#151515;
+      --card-2:#111111;
+      --radius:14px;
+      --shadow:0 10px 30px rgba(0,0,0,.25);
+      --max:1100px;
+    }
+
+    /* Global reset & base */
+    *{ box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body{
+      margin:0;
+      font-family:"Poppins", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--text);
+      background:linear-gradient(180deg, #0b0b0b, #0a0a0a 50%, #0b0b0b);
+      line-height:1.6;
+    }
+    img{ max-width:100%; display:block; }
+    a{ color:inherit; text-decoration:none; }
+    section{ padding:64px 20px; }
+    @media (min-width: 768px){
+      section{ padding:96px 24px; }
+    }
+    .container{ max-width:var(--max); margin:0 auto; }
+
+    /* Utility */
+    .btn{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:14px 22px;
+      background:linear-gradient(135deg, var(--orange), var(--red));
+      color:#fff; font-weight:700; border:none; border-radius:999px;
+      box-shadow:var(--shadow);
+      transform:translateZ(0);
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+      cursor:pointer;
+    }
+    .btn:hover{ transform:translateY(-2px) scale(1.02); filter:saturate(1.15); }
+    .btn.bounce:hover{ animation:bounce .6s ease; }
+    @keyframes bounce{
+      0%,100% { transform: translateY(0) }
+      30% { transform: translateY(-6px) }
+      60% { transform: translateY(2px) }
+    }
+
+    .pill{
+      display:inline-block;
+      font-size:.8rem; letter-spacing:.4px;
+      padding:6px 12px; border-radius:999px;
+      background:rgba(42,157,143,.15);
+      border:1px solid rgba(42,157,143,.35);
+      color:#d3fff3;
+    }
+
+    /* Header */
+    header.nav{
+      position:fixed; inset:0 0 auto 0; height:64px;
+      display:flex; align-items:center;
+      background:rgba(10,10,10,.5); backdrop-filter:saturate(1.4) blur(8px);
+      border-bottom:1px solid rgba(255,255,255,.06);
+      z-index:40;
+      padding:0 16px;
+    }
+    .brand{ display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.3px; }
+    .logo-dot{ width:12px; height:12px; border-radius:50%; background:conic-gradient(from 90deg, var(--red), var(--orange), var(--green)); box-shadow:0 0 0 3px rgba(255,255,255,.08) inset; }
+    nav.links{ margin-left:auto; display:none; gap:18px; }
+    nav.links a{ font-weight:600; opacity:.9; }
+    nav.links a:hover{ opacity:1; color:var(--orange); }
+    @media (min-width: 880px){ nav.links{ display:flex; } }
+
+    /* Hero with parallax */
+    .hero{
+      position:relative; min-height:100dvh; display:grid; place-items:center;
+      padding-top:64px; /* header space */
+      color:#fff; text-align:center; overflow:hidden;
+      background:
+        radial-gradient(90vmax 90vmax at 120% -20%, rgba(214,40,40,.20), transparent 40%),
+        radial-gradient(80vmax 80vmax at -20% 120%, rgba(247,127,0,.20), transparent 40%),
+        #090909;
+    }
+    .hero::before{
+      content:"";
+      position:absolute; inset:0;
+      background-image:
+        linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
+        url('https://images.unsplash.com/photo-1617302226703-09a7e9b0ce3a?q=80&w=1920&auto=format&fit=crop'); /* Nigerian meal vibe */
+      background-size:cover; background-position:center;
+      background-attachment: fixed;
+      z-index:-1;
+      transform:translateZ(0);
+    }
+    @media (max-width: 768px){
+      .hero::before{ background-attachment:scroll; } /* mobile perf */
+    }
+    .hero .content{
+      max-width:900px; padding:0 16px;
+      animation:fadeUp .9s ease .2s both;
+    }
+    .hero h1{
+      margin:0 0 10px; font-size: clamp(2rem, 6vw, 4rem); line-height:1.1;
+      letter-spacing:-.8px;
+    }
+    .hero p{
+      margin:0 0 24px; color:#f0f0f0; opacity:.95; font-size: clamp(1rem, 2.7vw, 1.25rem);
+    }
+    .hero .cta-row{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+    .btn.alt{
+      background:linear-gradient(135deg, var(--green), #0c7e71);
+    }
+
+    /* Sections */
+    .split{
+      display:grid; gap:28px;
+      grid-template-columns:1fr;
+      align-items:center;
+    }
+    @media (min-width: 900px){
+      .split{ grid-template-columns:1.1fr .9fr; gap:44px; }
+    }
+    .card{
+      background:linear-gradient(180deg, var(--card), var(--card-2));
+      border:1px solid rgba(255,255,255,.06);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .about-img{
+      aspect-ratio: 4/3; overflow:hidden; border-radius:var(--radius);
+    }
+    .about-img img{ width:100%; height:100%; object-fit:cover; transform:scale(1.04); transition:transform .8s ease; }
+    .about-img:hover img{ transform:scale(1.1); }
+
+    /* Menu grid */
+    .grid{
+      display:grid; gap:18px; grid-template-columns:1fr;
+    }
+    @media (min-width: 640px){ .grid{ grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px){ .grid{ grid-template-columns: repeat(4, 1fr); } }
+    .menu-card{
+      overflow:hidden; position:relative;
+      transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+    }
+    .menu-card:hover{ transform:translateY(-4px) scale(1.02); filter:saturate(1.08); }
+    .menu-media{ aspect-ratio: 4/3; overflow:hidden; border-radius:var(--radius) var(--radius) 0 0; }
+    .menu-media img{ width:100%; height:100%; object-fit:cover; }
+    .menu-body{ padding:16px; }
+    .price{ font-weight:700; color:var(--orange); }
+
+    /* Branches cards */
+    .branch-card{ text-align:center; padding:24px; }
+    .branch-city{ font-weight:800; font-size:1.1rem; margin:.2rem 0; }
+    .branch-meta{ color:var(--muted); font-size:.95rem; }
+
+    /* Testimonials */
+    .testi{
+      display:grid; gap:18px; grid-template-columns:1fr;
+    }
+    @media (min-width: 900px){ .testi{ grid-template-columns:repeat(3, 1fr); } }
+    .testi-card{ padding:22px; }
+    .stars{ letter-spacing:2px; }
+
+    /* Contact */
+    .contact{
+      display:grid; gap:18px; grid-template-columns:1fr;
+    }
+    @media (min-width: 900px){ .contact{ grid-template-columns: 1.2fr .8fr; } }
+    .map{ border:0; width:100%; height:360px; border-radius:var(--radius); }
+    form{
+      display:grid; gap:12px; padding:18px;
+    }
+    input, textarea{
+      width:100%; padding:12px 14px; border-radius:10px; border:1px solid rgba(255,255,255,.08);
+      background:#0e0e0e; color:var(--text); outline:none;
+      transition:border-color .2s ease, box-shadow .2s ease;
+    }
+    input:focus, textarea:focus{ border-color:var(--green); box-shadow:0 0 0 3px rgba(42,157,143,.2); }
+    textarea{ min-height:120px; resize:vertical; }
+    .btn.pulse{
+      animation:pulse 1.8s ease-in-out infinite;
+      background:
+        conic-gradient(from 120deg, var(--red), var(--orange), var(--green), var(--red));
+      background-size:200% 200%;
+      animation-composition: add;
+    }
+    @keyframes pulse{
+      0%,100%{ box-shadow:0 0 0 0 rgba(247,127,0,.45); transform:translateZ(0); }
+      50%{ box-shadow:0 0 0 14px rgba(247,127,0,0); transform:translateY(-1px); }
+    }
+
+    /* Footer */
+    footer{ padding:40px 20px; border-top:1px solid rgba(255,255,255,.06); text-align:center; color:#eaeaea; }
+    .footer-links{ display:flex; gap:18px; justify-content:center; flex-wrap:wrap; margin:12px 0 0; }
+    .footer-links a{ opacity:.9; }
+    .footer-links a:hover{ opacity:1; color:var(--green); }
+
+    /* Scroll-in animations (IntersectionObserver toggles .in-view) */
+    .reveal{ opacity:0; transform:translateY(14px); }
+    .reveal.in-view{ opacity:1; transform:none; transition:opacity .7s ease, transform .7s ease; }
+
+    .fade-up{ opacity:0; transform:translateY(26px); }
+    .fade-up.in-view{ opacity:1; transform:translateY(0); transition:opacity .7s ease, transform .7s ease; }
+
+    .slide-left{ opacity:0; transform:translateX(-36px); }
+    .slide-left.in-view{ opacity:1; transform:translateX(0); transition:opacity .8s ease, transform .8s ease; }
+
+    .slide-right{ opacity:0; transform:translateX(36px); }
+    .slide-right.in-view{ opacity:1; transform:translateX(0); transition:opacity .8s ease, transform .8s ease; }
+
+    .stagger > *{ opacity:0; transform:translateY(18px); }
+    .stagger.in-view > *{
+      animation:fadeUp .7s ease both;
+    }
+    @keyframes fadeUp{
+      from{ opacity:0; transform:translateY(18px) }
+      to{ opacity:1; transform:translateY(0) }
+    }
+
+    /* Respect users who prefer less motion */
+    @media (prefers-reduced-motion: reduce){
+      html{ scroll-behavior:auto; }
+      .hero .content, .reveal, .fade-up, .slide-left, .slide-right, .stagger > *{
+        animation:none !important; transition:none !important; transform:none !important; opacity:1 !important;
+      }
+      .btn.bounce:hover, .btn.pulse{ animation:none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="nav">
+    <div class="brand">
+      <span class="logo-dot" aria-hidden="true"></span>
+      <a href="#top" aria-label="Naija Bites Home">Naija Bites</a>
+    </div>
+    <nav class="links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#branches">Branches</a>
+      <a href="#order">Order</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="hero" aria-label="Hero">
+    <div class="content">
+      <span class="pill">Taste of Home • Made Modern</span>
+      <h1>Nigerian flavors, <span style="color:var(--orange)">served boldly</span>.</h1>
+      <p>From party-perfect Jollof to street-style Suya and late-night Shawarma—crafted with love and a modern twist.</p>
+      <div class="cta-row">
+        <a href="#order" class="btn bounce" aria-label="Order Now">Order Now</a>
+        <a href="#menu" class="btn alt bounce" aria-label="View Menu">View Menu</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us -->
+  <section id="about" class="container">
+    <div class="split">
+      <div class="about-img slide-left reveal">
+        
+        <img src="photo-1708782344137-21c48d98dfcc.avif" alt="Chef plating Nigerian dishes in a modern kitchen">
+      </div>
+      <div class="card slide-right reveal" style="padding:24px;">
+        <h2 style="margin:0 0 10px">About Us</h2>
+        <p>We’re a proudly Nigerian kitchen blending heritage recipes with modern techniques. Our ingredients are locally sourced where possible, our spices are roasted in-house, and our playlists slap.</p>
+        <p>Eat in, pick up, or order for delivery—Naija Bites brings warmth, color, and big flavor to your table.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section id="menu" class="container">
+    <div class="reveal" style="text-align:center; margin-bottom:20px;">
+      <h2 style="margin:0 0 8px">Menu Favorites</h2>
+      <p style="color:var(--muted)">Fresh, fiery, and full of vibes.</p>
+    </div>
+    <div class="grid stagger" data-stagger=".12">
+      <!-- Jollof Rice -->
+      <article class="card menu-card">
+        <div class="menu-media">
+          <img src="jollof rice.avif" alt="Smoky Nigerian Jollof Rice with plantains">
+        </div>
+        <div class="menu-body">
+          <h3 style="margin:0 0 6px;">Jollof Rice</h3>
+          <p style="color:var(--muted); margin:0 0 8px;">Smoky, tomato-rich, and party-ready. Served with fried plantains.</p>
+          <div class="price">₦3,500</div>
+        </div>
+      </article>
+
+      <!-- Suya -->
+      <article class="card menu-card">
+        <div class="menu-media">
+          <img src="https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?q=80&w=1200&auto=format&fit=crop" alt="Spicy Suya beef skewers with yaji spice">
+        </div>
+        <div class="menu-body">
+          <h3 style="margin:0 0 6px;">Suya</h3>
+          <p style="color:var(--muted); margin:0 0 8px;">Charred beef skewers dusted in yaji. Crunchy onions & tomatoes.</p>
+          <div class="price">₦4,200</div>
+        </div>
+      </article>
+
+      <!-- Shawarma -->
+      <article class="card menu-card">
+        <div class="menu-media">
+          <img src="photo-1667608929017-e5aa9f642be8.avif" alt="Chicken shawarma wrap with creamy sauce">
+        </div>
+        <div class="menu-body">
+          <h3 style="margin:0 0 6px;">Shawarma</h3>
+          <p style="color:var(--muted); margin:0 0 8px;">Juicy chicken, creamy sauce, crunchy veggies—wrapped and toasted.</p>
+          <div class="price">₦3,800</div>
+        </div>
+      </article>
+
+      <!-- Chicken & Chips -->
+      <article class="card menu-card">
+        <div class="menu-media">
+          <img src="https://images.unsplash.com/photo-1562967914-608f82629710?q=80&w=1200&auto=format&fit=crop" alt="Crispy fried chicken and golden chips">
+        </div>
+        <div class="menu-body">
+          <h3 style="margin:0 0 6px;">Chicken &amp; Chips</h3>
+          <p style="color:var(--muted); margin:0 0 8px;">Crispy fried chicken with golden chips and house pepper sauce.</p>
+          <div class="price">₦4,000</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Branches -->
+  <section id="branches" class="container">
+    <div class="reveal" style="text-align:center; margin-bottom:20px;">
+      <h2 style="margin:0 0 8px">Our Branches</h2>
+      <p style="color:var(--muted)">Serving you across Nigeria.</p>
+    </div>
+    <div class="grid">
+      <div class="card branch-card fade-up">
+        <div class="branch-city">Lagos</div>
+        <div class="branch-meta">Victoria Island • Lekki</div>
+      </div>
+      <div class="card branch-card fade-up">
+        <div class="branch-city">Abuja</div>
+        <div class="branch-meta">Wuse II • Gwarinpa</div>
+      </div>
+      <div class="card branch-card fade-up">
+        <div class="branch-city">Port Harcourt</div>
+        <div class="branch-meta">GRA Phase 2</div>
+      </div>
+      <div class="card branch-card fade-up">
+        <div class="branch-city">Kano</div>
+        <div class="branch-meta">Nassarawa</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Order CTA -->
+  <section id="order" class="container" aria-label="Order Call To Action">
+    <div class="card reveal" style="padding:28px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
+      <div>
+        <h2 style="margin:0 0 6px">Craving hits different?</h2>
+        <p style="margin:0; color:var(--muted)">Tap to order—hot and fresh to your door.</p>
+      </div>
+      <a href="#contact" class="btn pulse" aria-label="Order Now Button">Order Now</a>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="container">
+    <div class="reveal" style="text-align:center; margin-bottom:20px;">
+      <h2 style="margin:0 0 8px">What People Say</h2>
+      <p style="color:var(--muted)">Real reviews, real smiles.</p>
+    </div>
+    <div class="testi stagger" data-stagger=".12">
+      <div class="card testi-card">
+        <div class="stars" aria-label="5 stars">★★★★★</div>
+        <p>“Their Jollof is elite—smoky like a proper party pot. Delivery was fast too.”</p>
+        <div style="color:var(--muted); font-weight:600;">— Ada, Lagos</div>
+      </div>
+      <div class="card testi-card">
+        <div class="stars" aria-label="5 stars">★★★★★</div>
+        <p>“Suya took me straight back to nights on Aminu Kano. Perfect heat.”</p>
+        <div style="color:var(--muted); font-weight:600;">— Musa, Abuja</div>
+      </div>
+      <div class="card testi-card">
+        <div class="stars" aria-label="5 stars">★★★★★</div>
+        <p>“Shawarma was loaded, sauce on point. New weekend fave.”</p>
+        <div style="color:var(--muted); font-weight:600;">— Timi, PH</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="container">
+    <div class="contact">
+      <div class="reveal">
+        <h2 style="margin:0 0 10px">Find Us</h2>
+        <iframe class="map" title="Naija Bites Lagos Map"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7926.412328308371!2d3.414724!3d6.428055!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103b8b2f2b2a9f49%3A0x8f0ecf6df0b6f3bf!2sVictoria%20Island%2C%20Lagos!5e0!3m2!1sen!2sNG!4v1689422222222">
+        </iframe>
+      </div>
+      <div class="card slide-right" style="padding:18px;">
+        <h2 style="margin:6px 0 8px">Say Hello</h2>
+        <form action="#" method="post" onsubmit="event.preventDefault(); alert('Thanks! We will get back to you shortly.');">
+          <label>
+            <span class="sr-only">Name</span>
+            <input required type="text" name="name" placeholder="Your name" aria-label="Your name">
+          </label>
+          <label>
+            <span class="sr-only">Email</span>
+            <input required type="email" name="email" placeholder="Email address" aria-label="Email address">
+          </label>
+          <label>
+            <span class="sr-only">Message</span>
+            <textarea name="message" placeholder="Your message" aria-label="Your message"></textarea>
+          </label>
+          <button class="btn alt bounce" type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer" class="reveal">
+    <div>© <span id="year"></span> Naija Bites. All rights reserved.</div>
+    <div class="footer-links" aria-label="Footer">
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#branches">Branches</a>
+      <a href="#contact">Contact</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    // Set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // IntersectionObserver to toggle in-view on scroll
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+          // optional: unobserve once animated
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal, .fade-up, .slide-left, .slide-right').forEach(el=> io.observe(el));
+
+    // Staggered children animation
+    const staggers = document.querySelectorAll('.stagger');
+    const ioStagger = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          const delayBase = parseFloat(entry.target.dataset.stagger || .1);
+          [...entry.target.children].forEach((child, i)=>{
+            child.style.animationDelay = (i * delayBase) + 's';
+            child.style.willChange = 'transform, opacity';
+          });
+          entry.target.classList.add('in-view');
+          ioStagger.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    staggers.forEach(s => ioStagger.observe(s));
+
+    // Smooth hover ripple on cards (minor micro-interaction)
+    document.querySelectorAll('.menu-card, .branch-card, .testi-card').forEach(card => {
+  card.addEventListener('pointermove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    card.style.background = `
+      radial-gradient(600px circle at ${x}px ${y}px, rgba(247,127,0,.06), transparent 40%),
+      linear-gradient(180deg, var(--card), var(--card-2))
+    `;
+  });
+
+  card.addEventListener('pointerleave', () => {
+    card.style.background = 'linear-gradient(180deg, var(--card), var(--card-2))';
+  });
+});
+
+    // Accessibility: focus styles for keyboard users
+    function handleFirstTab(e){
+      if(e.key === 'Tab'){
+        document.body.classList.add('user-tabbing');
+        window.removeEventListener('keydown', handleFirstTab);
+      }
+    }
+    window.addEventListener('keydown', handleFirstTab);
+
+    // Optional parallax tweak for hero on scroll (lightweight, disabled for reduced motion)
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (!prefersReduced) {
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY * 0.3;
+    document.querySelector('.hero').style.backgroundPosition = center ;
+  }, { passive: true });
+}
+  </script>
+
+  <!-- Small helper for screen readers -->
+  <style>
+    .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0; }
+    .user-tabbing :focus{ outline:3px solid var(--green); outline-offset:2px; }
+  </style>
+</body>
+</html>
